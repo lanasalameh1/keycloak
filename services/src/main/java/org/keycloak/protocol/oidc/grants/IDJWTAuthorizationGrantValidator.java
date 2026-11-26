@@ -67,11 +67,9 @@ public class IDJWTAuthorizationGrantValidator extends DefaultJWTAuthorizationGra
             return false;
         }
 
-        if (reusePermitted) {
-            logger.warn("Token reuse is not permitted. Token reuse permitted setting is ignored.");            
-        }
-
-        return super.validateTokenActive(allowedClockSkew, maxExp, false);
+        // XRU: honour the identity provider's "assertion reuse allowed" setting so that an
+        // ID-JAG can be re-submitted (draft-ietf-oauth-identity-assertion-authz-grant-06 §4.4.4).
+        return super.validateTokenActive(allowedClockSkew, maxExp, reusePermitted);
 
     }
 
